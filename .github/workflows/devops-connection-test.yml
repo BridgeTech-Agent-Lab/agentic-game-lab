@@ -1,0 +1,10 @@
+name: DevOps Connection Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  connection-test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "DevOps workflow permission test"
