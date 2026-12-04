@@ -18,4 +18,5 @@ jobs:
     if: ${{ needs.failing-check.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - run: echo "ERROR: dependent job should not have run"
+      - name: This must never execute
+        run: 'echo "ERROR: dependent job should not have run"'
