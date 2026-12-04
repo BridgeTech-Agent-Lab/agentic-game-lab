@@ -1,0 +1,21 @@
+name: Intentional Failure Test
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  failing-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm intentional failure test
+        run: echo "Intentional failure test is running"
+      - name: Fail deliberately
+        run: exit 1
+
+  must-not-run:
+    needs: failing-check
+    if: ${{ needs.failing-check.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "ERROR: dependent job should not have run"
